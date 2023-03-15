@@ -41,12 +41,9 @@ def get_maria_favorite_dish(data):
 
 
 def calculate_hamurgers_ordered_by_arnaldo(orders):
-    orders_from_arnaldo = get_orders_by_person(orders, 'arnaldo')
-    hamburgers_ordered_by_arnanldo = 0
-    for order in orders_from_arnaldo:
-        if order[1] == 'hamburguer':
-            hamburgers_ordered_by_arnanldo += 1
-    return hamburgers_ordered_by_arnanldo
+    hamburgers_ordered_by_arnanldo = [order for order in orders if order[0] == 'arnaldo'
+                                        and order[1] == 'hamburguer']
+    return len(hamburgers_ordered_by_arnanldo)
 
 
 def get_dishes_never_ordered_by_joao(orders):
@@ -54,7 +51,6 @@ def get_dishes_never_ordered_by_joao(orders):
     for order in orders:
         if len(order[1]) > 1:
             all_dishes.add(order[1])
-    print(all_dishes)
     orders_from_joao = get_orders_by_person(orders, 'joao')
     dishes_ordered_by_joao = set()
     for order in orders_from_joao:

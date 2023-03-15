@@ -42,7 +42,8 @@ def get_maria_favorite_dish(data):
 
 def calculate_hamurgers_ordered_by_arnaldo(orders):
     hamburgers_ordered_by_arnanldo =\
-        [order for order in orders if order[0] == 'arnaldo'and order[1] == 'hamburguer']
+        [order for order in orders if order[0] == 'arnaldo'
+        and order[1] == 'hamburguer']
     return len(hamburgers_ordered_by_arnanldo)
 
 

@@ -12,7 +12,7 @@ def analyze_log(path_to_file: str):
             all_data = headers + data
             maria_favorite_dish = get_maria_favorite_dish(all_data)
             hamburgers_ordered_by_arnaldo =\
-                calculate_hamurgers_ordered_by_arnaldo(all_data)
+                calculate_hamburgers_ordered_by_arnaldo(all_data)
             dishes_never_ordered_by_joao =\
                 get_dishes_never_ordered_by_joao(all_data)
             days_never_visited_by_joao =\
@@ -40,11 +40,11 @@ def get_maria_favorite_dish(data):
     return most_ordered[0]
 
 
-def calculate_hamurgers_ordered_by_arnaldo(orders):
-    hamburgers_ordered_by_arnanldo =\
+def calculate_hamburgers_ordered_by_arnaldo(orders):
+    hamburgers_ordered_by_arnaldo =\
         [order for order in orders if order[0] == 'arnaldo'
          and order[1] == 'hamburguer']
-    return len(hamburgers_ordered_by_arnanldo)
+    return len(hamburgers_ordered_by_arnaldo)
 
 
 def get_dishes_never_ordered_by_joao(orders):
